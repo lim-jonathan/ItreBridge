@@ -6,6 +6,8 @@ Bridge Game for ItreApp
 Singapore Bridge (Floating Bridge): you against three computer players, in the browser.
 The opponents use a local rule-based engine, so there is no API key, server or network call.
 
+**[▶ Play ItreBridge](https://lim-jonathan.github.io/ItreBridge/)** against the local heuristic engine.
+
 ## Run it
 
 The page uses JavaScript modules, so open it through a web server rather than as a file:
@@ -15,7 +17,7 @@ npm start      # serves the folder with `npx serve`
 npm test       # plays 500 simulated rounds and checks the scoring
 ```
 
-There is no build step. Any static host works, including GitHub Pages.
+There is no build step. The play link is GitHub Pages serving the root of `main`, so merging to `main` updates it.
 
 ## Files
 
