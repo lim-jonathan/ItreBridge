@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Singapore Bridge</title>
+  <meta name="claude:search" content="A playable Singapore Bridge (Floating Bridge) card game: one human against three computer players, with bidding, a secret called partner, trick play and running scores. Styled as a 1990s turquoise and pink desktop program with chunky playing cards. Also known as Floating Bridge; a four-player trick-taking game like contract bridge." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Ultra-Clean Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-badge" aria-hidden="true">♣♦♥♠</span>
+        <span id="roundBadge" class="pill pill-yellow">RND 01</span>
+      </div>
+
+      <div class="topbar-actions">
+        <claude-share hidden><button class="btn btn-white">SHARE</button></claude-share>
+        <div class="menu-anchor">
+          <button id="btnMenu" class="btn btn-white btn-hamburger" aria-label="Menu" aria-expanded="false">☰</button>
+          <div id="menuDropdown" class="menu-dropdown hidden" role="menu">
+            <div class="menu-section">
+              <div class="menu-label">SPEED</div>
+              <div class="speed-group" id="speedGroup">
+                <button class="speed-btn" data-speed="slow">SLOW</button>
+                <button class="speed-btn" data-speed="normal">NORM</button>
+                <button class="speed-btn" data-speed="fast">FAST</button>
+              </div>
+            </div>
+            <div class="menu-divider"></div>
+            <button id="btnLastTrick" class="menu-item hidden" role="menuitem">LAST TRICK</button>
+            <button id="btnScores" class="menu-item" role="menuitem">SCORES</button>
+            <div class="menu-divider"></div>
+            <button id="btnNewDeal" class="menu-item menu-item-pink" role="menuitem">NEW DEAL</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 90s Turquoise Grid Table -->
+    <main class="table-wrap">
+      <div class="felt-table">
+        <!-- North Seat (Howard) -->
+        <div class="seat seat-north" id="seatNorth"></div>
+
+        <!-- Middle Row: West (William) - Center Arena - East (Hin) -->
+        <div class="table-middle">
+          <div class="seat seat-west" id="seatWest"></div>
+
+          <section class="center-arena" id="centerArena">
+            <div class="retro-window">
+              <div class="retro-titlebar">
+                <span>BRIDGE.EXE</span>
+              </div>
+              <div class="retro-body">DEALING…</div>
+            </div>
+          </section>
+
+          <div class="seat seat-east" id="seatEast"></div>
+        </div>
+
+        <!-- Bottom-Left: South's 90-degree Trick Ladder & Bid Bubble -->
+        <div class="felt-bottom-row">
+          <div id="southTrickZone" class="south-trick-zone"></div>
+          <!-- Bottom-Right: All Relevant Info For Me (Points/Tricks Needed, Partner Called, Contract) -->
+          <aside id="myInfoBox" class="my-info-box"></aside>
+        </div>
+      </div>
+
+      <!-- South (Human) Hand Window -->
+      <section class="south-dock" id="southDock">
+        <div class="south-titlebar" id="southTitlebar">
+          <div class="south-identity" id="seatSouth"></div>
+          <div id="southBidSlot" class="south-bid-slot"></div>
+        </div>
+        <div id="southHand" class="hand-fan" role="list" aria-label="Your cards"></div>
+      </section>
+    </main>
+
+    <!-- Retro Window Modal Overlay -->
+    <div id="modalBackdrop" class="modal-backdrop hidden">
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h2 id="modalTitle" class="modal-title">WINDOW.EXE</h2>
+          <button id="modalClose" class="win-close-btn" aria-label="Close">×</button>
+        </div>
+        <div id="modalBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Retro Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
